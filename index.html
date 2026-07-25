@@ -1,18 +1,1241 @@
-Aqui está o template HTML completo da homepage do seu NeuroOrganizer! 
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroOrganizer — Central de Comando</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ═══════════════════════════════════════════════════════════
+           RESET & BASE
+           ═══════════════════════════════════════════════════════════ */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-O design foi inspirado na estética do seu PDF: glassmorphism com tons pastéis, muito espaço em branco, cantos arredondados e uma sensação de calma premium — perfeito para TDAH.
+        :root {
+            --bg-primary: #f8f6f3;
+            --bg-secondary: #f1ede8;
+            --text-primary: #2d2a26;
+            --text-secondary: #6b6560;
+            --text-muted: #9e9890;
+            --accent-green: #7c9a6b;
+            --accent-green-light: #a8c59a;
+            --accent-rose: #d4a0a0;
+            --accent-lavender: #b8a9d4;
+            --accent-blue: #8fb4c9;
+            --accent-gold: #d4b87a;
+            --accent-teal: #7aaca0;
+            --accent-coral: #d4856a;
+            --glass-bg: rgba(255, 255, 255, 0.55);
+            --glass-border: rgba(255, 255, 255, 0.7);
+            --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+            --radius-sm: 12px;
+            --radius-md: 18px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
 
-**O que o template inclui:**
+        html {
+            scroll-behavior: smooth;
+        }
 
-- **Hero Section** — "Central de Comando" com Missão da Semana editável
-- **6 Cards de IA** — Saúde, Casa, Loja, Financeira, Estudo e Projetos (cada uma com descrição e status)
-- **Repositórios** — Atalhos diretos para OneNote, Zoho Notebook, Arquivos Separados, Cadernos Zoho e Notion
-- **Áreas de Vida** — Saúde, Casa, Loja, Financeiro, Base de Conhecimento e Projetos com badges de status
-- **3 Prioridades Reais** — inspiradas no pre-planejamento do seu PDF
-- **Indicadores para Observar** — as perguntas-chave de cada área
-- **Notas Rápidas** — textarea com salvamento local no navegador (localStorage)
-- **Data dinâmica** — sempre mostra a data atual
-- **Animações de scroll** — fade-in suave ao rolar
-- **Responsivo** — funciona em mobile e desktop
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
 
-É um arquivo único (`index.html`) — basta abrir no navegador. Você pode personalizar os textos, links e prioridades conforme sua necessidade.
+        /* ═══════════════════════════════════════════════════════════
+           ANIMATED BACKGROUND
+           ═══════════════════════════════════════════════════════════ */
+        .bg-decoration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .bg-orb:nth-child(1) {
+            width: 500px;
+            height: 500px;
+            background: var(--accent-green-light);
+            top: -100px;
+            right: -100px;
+            animation-delay: 0s;
+        }
+
+        .bg-orb:nth-child(2) {
+            width: 400px;
+            height: 400px;
+            background: var(--accent-lavender);
+            bottom: -50px;
+            left: -100px;
+            animation-delay: -7s;
+        }
+
+        .bg-orb:nth-child(3) {
+            width: 350px;
+            height: 350px;
+            background: var(--accent-blue);
+            top: 50%;
+            left: 50%;
+            animation-delay: -14s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(30px, -30px) scale(1.05); }
+            50% { transform: translate(-20px, 20px) scale(0.95); }
+            75% { transform: translate(20px, 10px) scale(1.02); }
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           LAYOUT
+           ═══════════════════════════════════════════════════════════ */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           HEADER / HERO
+           ═══════════════════════════════════════════════════════════ */
+        .header {
+            padding: 40px 0 20px;
+            text-align: center;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 32px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--accent-green);
+            letter-spacing: -0.5px;
+        }
+
+        .header-meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .date-badge {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-sm);
+            padding: 8px 16px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent-green);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .hero {
+            margin-bottom: 48px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            max-width: 600px;
+            margin: 0 auto 24px;
+        }
+
+        .mission-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 28px 32px;
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+            box-shadow: var(--glass-shadow);
+        }
+
+        .mission-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-green);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .mission-text {
+            font-size: 1.05rem;
+            color: var(--text-primary);
+            line-height: 1.7;
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           SECTION TITLES
+           ═══════════════════════════════════════════════════════════ */
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title .icon {
+            font-size: 1.3rem;
+        }
+
+        .section-divider {
+            width: 40px;
+            height: 2px;
+            background: var(--accent-green-light);
+            border-radius: 1px;
+            margin-bottom: 24px;
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           AI ASSISTANTS GRID
+           ═══════════════════════════════════════════════════════════ */
+        .ai-section {
+            margin-bottom: 48px;
+        }
+
+        .ai-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .ai-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--glass-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ai-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            border-radius: var(--radius-md) var(--radius-md) 0 0;
+            transition: var(--transition);
+        }
+
+        .ai-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .ai-card:hover::before {
+            height: 4px;
+        }
+
+        .ai-card:nth-child(1)::before { background: var(--accent-green); }
+        .ai-card:nth-child(2)::before { background: var(--accent-blue); }
+        .ai-card:nth-child(3)::before { background: var(--accent-lavender); }
+        .ai-card:nth-child(4)::before { background: var(--accent-rose); }
+        .ai-card:nth-child(5)::before { background: var(--accent-gold); }
+        .ai-card:nth-child(6)::before { background: var(--accent-teal); }
+
+        .ai-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .ai-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .ai-card:nth-child(1) .ai-icon { background: rgba(124, 154, 107, 0.15); }
+        .ai-card:nth-child(2) .ai-icon { background: rgba(143, 180, 201, 0.15); }
+        .ai-card:nth-child(3) .ai-icon { background: rgba(184, 169, 212, 0.15); }
+        .ai-card:nth-child(4) .ai-icon { background: rgba(212, 160, 160, 0.15); }
+        .ai-card:nth-child(5) .ai-icon { background: rgba(212, 184, 122, 0.15); }
+        .ai-card:nth-child(6) .ai-icon { background: rgba(122, 172, 160, 0.15); }
+
+        .ai-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+        }
+
+        .ai-role {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .ai-description {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .ai-status {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .ai-status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent-green);
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           MAIN GRID (TOOLS + AREAS)
+           ═══════════════════════════════════════════════════════════ */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        @media (max-width: 900px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           TOOLS PANEL
+           ═══════════════════════════════════════════════════════════ */
+        .tools-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            box-shadow: var(--glass-shadow);
+        }
+
+        .tool-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 16px;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+            cursor: pointer;
+            margin-bottom: 8px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .tool-item:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .tool-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .tool-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .tool-icon.onenote { background: rgba(143, 180, 201, 0.2); }
+        .tool-icon.zoho { background: rgba(184, 169, 212, 0.2); }
+        .tool-icon.files { background: rgba(212, 184, 122, 0.2); }
+        .tool-icon.notebooks { background: rgba(212, 160, 160, 0.2); }
+        .tool-icon.notion { background: rgba(45, 42, 38, 0.1); }
+
+        .tool-info {
+            flex: 1;
+        }
+
+        .tool-name {
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            margin-bottom: 2px;
+        }
+
+        .tool-desc {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .tool-arrow {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .tool-item:hover .tool-arrow {
+            opacity: 1;
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           AREAS PANEL
+           ═══════════════════════════════════════════════════════════ */
+        .areas-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            box-shadow: var(--glass-shadow);
+        }
+
+        .area-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px;
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .area-item:hover {
+            background: rgba(255, 255, 255, 0.4);
+            border-color: rgba(0, 0, 0, 0.08);
+        }
+
+        .area-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .area-emoji {
+            font-size: 1.3rem;
+        }
+
+        .area-info {
+            flex: 1;
+        }
+
+        .area-name {
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+        }
+
+        .area-status {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .area-badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 500;
+        }
+
+        .badge-active {
+            background: rgba(124, 154, 107, 0.15);
+            color: var(--accent-green);
+        }
+
+        .badge-paused {
+            background: rgba(212, 184, 122, 0.15);
+            color: var(--accent-gold);
+        }
+
+        .badge-new {
+            background: rgba(143, 180, 201, 0.15);
+            color: var(--accent-blue);
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           PRIORITIES SECTION
+           ═══════════════════════════════════════════════════════════ */
+        .priorities-section {
+            margin-bottom: 48px;
+        }
+
+        .priorities-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .priorities-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .priority-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            box-shadow: var(--glass-shadow);
+            position: relative;
+        }
+
+        .priority-number {
+            position: absolute;
+            top: 16px;
+            right: 18px;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        .priority-card:nth-child(1) .priority-number { background: var(--accent-green); }
+        .priority-card:nth-child(2) .priority-number { background: var(--accent-rose); }
+        .priority-card:nth-child(3) .priority-number { background: var(--accent-lavender); }
+
+        .priority-label {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .priority-title {
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .priority-desc {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           INDICATORS SECTION
+           ═══════════════════════════════════════════════════════════ */
+        .indicators-section {
+            margin-bottom: 48px;
+        }
+
+        .indicators-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+        }
+
+        .indicator-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-sm);
+            padding: 18px 20px;
+            box-shadow: var(--glass-shadow);
+            transition: var(--transition);
+        }
+
+        .indicator-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .indicator-label {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .indicator-question {
+            font-size: 0.85rem;
+            color: var(--text-primary);
+            font-weight: 400;
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           QUICK NOTES
+           ═══════════════════════════════════════════════════════════ */
+        .quick-notes-section {
+            margin-bottom: 48px;
+        }
+
+        .quick-notes-area {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            box-shadow: var(--glass-shadow);
+        }
+
+        .quick-notes-textarea {
+            width: 100%;
+            min-height: 120px;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.5);
+            resize: vertical;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .quick-notes-textarea:focus {
+            border-color: var(--accent-green-light);
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .quick-notes-textarea::placeholder {
+            color: var(--text-muted);
+        }
+
+        .quick-notes-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 14px;
+        }
+
+        .quick-notes-hint {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .btn-save {
+            background: var(--accent-green);
+            color: white;
+            border: none;
+            border-radius: var(--radius-sm);
+            padding: 10px 20px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-save:hover {
+            background: var(--accent-green-light);
+            transform: translateY(-1px);
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           FOOTER
+           ═══════════════════════════════════════════════════════════ */
+        .footer {
+            text-align: center;
+            padding: 32px 0 48px;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        .footer-phrase {
+            font-style: italic;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+        }
+
+        .footer-divider {
+            width: 60px;
+            height: 1px;
+            background: var(--accent-green-light);
+            margin: 0 auto 12px;
+            opacity: 0.5;
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           TOAST NOTIFICATION
+           ═══════════════════════════════════════════════════════════ */
+        .toast {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            background: var(--accent-green);
+            color: white;
+            padding: 14px 24px;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            font-weight: 500;
+            box-shadow: 0 8px 24px rgba(124, 154, 107, 0.3);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: var(--transition);
+            z-index: 1000;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           RESPONSIVE
+           ═══════════════════════════════════════════════════════════ */
+        @media (max-width: 600px) {
+            .header-top {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .ai-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .priority-card {
+                padding: 20px;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           SCROLL ANIMATIONS
+           ═══════════════════════════════════════════════════════════ */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Decoration -->
+    <div class="bg-decoration">
+        <div class="bg-orb"></div>
+        <div class="bg-orb"></div>
+        <div class="bg-orb"></div>
+    </div>
+
+    <div class="container">
+
+        <!-- ═══════════════════════════════════════════════════════
+             HEADER
+             ═══════════════════════════════════════════════════════ -->
+        <header class="header fade-in">
+            <div class="header-top">
+                <div class="logo">NeuroOrganizer</div>
+                <div class="header-meta">
+                    <div class="date-badge">
+                        <span class="status-dot"></span>
+                        <span id="current-date"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero">
+                <h1>Central de Comando</h1>
+                <p class="hero-subtitle">Seu ecossistema integrado de organização pessoal — regulação, foco e flexibilidade.</p>
+                
+                <div class="mission-card">
+                    <div class="mission-label">✦ Missão da Semana</div>
+                    <p class="mission-text" id="mission-text">Manter os sistemas funcionando de forma sustentável. Observar, não consertar.</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- ═══════════════════════════════════════════════════════
+             AI ASSISTANTS
+             ═══════════════════════════════════════════════════════ -->
+        <section class="ai-section fade-in">
+            <h2 class="section-title"><span class="icon">🤖</span> Especialistas Integrados</h2>
+            <div class="section-divider"></div>
+            
+            <div class="ai-grid">
+                <div class="ai-card" onclick="openAI(1)">
+                    <div class="ai-card-header">
+                        <div class="ai-icon">🧠</div>
+                        <div>
+                            <div class="ai-name">IA de Saúde</div>
+                            <div class="ai-role">Pesquisadora de funcionamento</div>
+                        </div>
+                    </div>
+                    <p class="ai-description">Monitora padrões de funcionamento, sintomas, medicamentos e comportamentos. Prioriza observação sobre conclusão.</p>
+                    <div class="ai-status">
+                        <span class="ai-status-dot"></span>
+                        Observação ativa
+                    </div>
+                </div>
+
+                <div class="ai-card" onclick="openAI(2)">
+                    <div class="ai-card-header">
+                        <div class="ai-icon">🏠</div>
+                        <div>
+                            <div class="ai-name">IA da Casa</div>
+                            <div class="ai-role">Infraestrutura e regulação</div>
+                        </div>
+                    </div>
+                    <p class="ai-description">Organiza por infraestrutura, não por tarefas. Mantém processos permanentes e reduz a carga cognitiva doméstica.</p>
+                    <div class="ai-status">
+                        <span class="ai-status-dot"></span>
+                        Funcionando
+                    </div>
+                </div>
+
+                <div class="ai-card" onclick="openAI(3)">
+                    <div class="ai-card-header">
+                        <div class="ai-icon">🏪</div>
+                        <div>
+                            <div class="ai-name">IA da Loja</div>
+                            <div class="ai-role">Operação e continuidade</div>
+                        </div>
+                    </div>
+                    <p class="ai-description">Modela a operação, acompanha PIX, backlogs e processos. Foco em continuidade operacional sustentável.</p>
+                    <div class="ai-status">
+                        <span class="ai-status-dot"></span>
+                        Em manutenção
+                    </div>
+                </div>
+
+                <div class="ai-card" onclick="openAI(4)">
+                    <div class="ai-card-header">
+                        <div class="ai-icon">💰</div>
+                        <div>
+                            <div class="ai-name">IA Financeira</div>
+                            <div class="ai-role">Clareza e prioridades</div>
+                        </div>
+                    </div>
+                    <p class="ai-description">Prioriza clareza sobre sofisticação. Foco em Reserva de Emergência e objetivos realistas.</p>
+                    <div class="ai-status">
+                        <span class="ai-status-dot"></span>
+                        Ativa
+                    </div>
+                </div>
+
+                <div class="ai-card" onclick="openAI(5)">
+                    <div class="ai-card-header">
+                        <div class="ai-icon">📚</div>
+                        <div>
+                            <div class="ai-name">IA de Estudo</div>
+                            <div class="ai-role">Base de conhecimento</div>
+                        </div>
+                    </div>
+                    <p class="ai-description">Consolida leituras, insights e conhecimentos fortalecidos. Separa hipóteses de fatos.</p>
+                    <div class="ai-status">
+                        <span class="ai-status-dot"></span>
+                        Em incubação
+                    </div>
+                </div>
+
+                <div class="ai-card" onclick="openAI(6)">
+                    <div class="ai-card-header">
+                        <div class="ai-icon">🎯</div>
+                        <div>
+                            <div class="ai-name">IA de Projetos</div>
+                            <div class="ai-role">Portfólio e prioridades</div>
+                        </div>
+                    </div>
+                    <p class="ai-description">Audita portfólio, reformula escopo, encerra redundantes. Aplica o critério: "Isso melhora meu funcionamento?"</p>
+                    <div class="ai-status">
+                        <span class="ai-status-dot"></span>
+                        Consolidada
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════
+             MAIN GRID: TOOLS + AREAS
+             ═══════════════════════════════════════════════════════ -->
+        <div class="main-grid fade-in">
+
+            <!-- Tools Panel -->
+            <div class="tools-panel">
+                <h2 class="section-title"><span class="icon">🔗</span> Repositórios</h2>
+                <div class="section-divider"></div>
+
+                <a href="https://www.onenote.com" target="_blank" class="tool-item">
+                    <div class="tool-icon onenote">📝</div>
+                    <div class="tool-info">
+                        <div class="tool-name">OneNote</div>
+                        <div class="tool-desc">Notas rápidas e cadernos pessoais</div>
+                    </div>
+                    <span class="tool-arrow">→</span>
+                </a>
+
+                <a href="https://notebook.zoho.com/app/index.html#/all-notes" target="_blank" class="tool-item">
+                    <div class="tool-icon zoho">📒</div>
+                    <div class="tool-info">
+                        <div class="tool-name">Zoho Notebook</div>
+                        <div class="tool-desc">Notas digitais e capturas rápidas</div>
+                    </div>
+                    <span class="tool-arrow">→</span>
+                </a>
+
+                <a href="#" class="tool-item">
+                    <div class="tool-icon files">📁</div>
+                    <div class="tool-info">
+                        <div class="tool-name">Arquivos Separados</div>
+                        <div class="tool-desc">Documentos e materiais avulsos</div>
+                    </div>
+                    <span class="tool-arrow">→</span>
+                </a>
+
+                <a href="https://notebook.zoho.com" target="_blank" class="tool-item">
+                    <div class="tool-icon notebooks">📓</div>
+                    <div class="tool-info">
+                        <div class="tool-name">Cadernos Zoho</div>
+                        <div class="tool-desc">Cadernos organizados por tema</div>
+                    </div>
+                    <span class="tool-arrow">→</span>
+                </a>
+
+                <a href="#" class="tool-item">
+                    <div class="tool-icon notion">⚡</div>
+                    <div class="tool-info">
+                        <div class="tool-name">Notion</div>
+                        <div class="tool-desc">Sistema principal do NeuroOrganizer</div>
+                    </div>
+                    <span class="tool-arrow">→</span>
+                </a>
+            </div>
+
+            <!-- Areas Panel -->
+            <div class="areas-panel">
+                <h2 class="section-title"><span class="icon">🗂️</span> Áreas de Vida</h2>
+                <div class="section-divider"></div>
+
+                <div class="area-item">
+                    <span class="area-emoji">❤️</span>
+                    <div class="area-info">
+                        <div class="area-name">Saúde</div>
+                        <div class="area-status">IA pesquisando funcionamento</div>
+                    </div>
+                    <span class="area-badge badge-active">Ativo</span>
+                </div>
+
+                <div class="area-item">
+                    <span class="area-emoji">🏡</span>
+                    <div class="area-info">
+                        <div class="area-name">Casa</div>
+                        <div class="area-status">Quintal Regulador + Dispensa</div>
+                    </div>
+                    <span class="area-badge badge-active">Ativo</span>
+                </div>
+
+                <div class="area-item">
+                    <span class="area-emoji">🏪</span>
+                    <div class="area-info">
+                        <div class="area-name">Loja</div>
+                        <div class="area-status">Backlog Julho + Histórico Operacional</div>
+                    </div>
+                    <span class="area-badge badge-active">Ativo</span>
+                </div>
+
+                <div class="area-item">
+                    <span class="area-emoji">💰</span>
+                    <div class="area-info">
+                        <div class="area-name">Financeiro</div>
+                        <div class="area-status">Reserva de Emergência</div>
+                    </div>
+                    <span class="area-badge badge-paused">Sustentável</span>
+                </div>
+
+                <div class="area-item">
+                    <span class="area-emoji">📚</span>
+                    <div class="area-info">
+                        <div class="area-name">Base de Conhecimento</div>
+                        <div class="area-status">Constituição, Manual, Projetos</div>
+                    </div>
+                    <span class="area-badge badge-new">Nova</span>
+                </div>
+
+                <div class="area-item">
+                    <span class="area-emoji">🎯</span>
+                    <div class="area-info">
+                        <div class="area-name">Projetos</div>
+                        <div class="area-status">Auditoria e reformulação em curso</div>
+                    </div>
+                    <span class="area-badge badge-paused">Em revisão</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════════
+             PRIORITIES
+             ═══════════════════════════════════════════════════════ -->
+        <section class="priorities-section fade-in">
+            <h2 class="section-title"><span class="icon">⚡</span> Três Prioridades Reais</h2>
+            <div class="section-divider"></div>
+
+            <div class="priorities-grid">
+                <div class="priority-card">
+                    <div class="priority-number">1</div>
+                    <div class="priority-label">Cuidar da Barbara</div>
+                    <div class="priority-title">Bem-estar e regulação</div>
+                    <p class="priority-desc">Descansar sem culpa, comer bem, observar como você está. O funcionamento saudável é a base de tudo.</p>
+                </div>
+
+                <div class="priority-card">
+                    <div class="priority-number">2</div>
+                    <div class="priority-label">Manter sistemas</div>
+                    <div class="priority-title">Continuidade operacional</div>
+                    <p class="priority-desc">Manter os quatro sistemas funcionando de forma sustentável. Observar, não consertar.</p>
+                </div>
+
+                <div class="priority-card">
+                    <div class="priority-number">3</div>
+                    <div class="priority-label">Pequenos passos</div>
+                    <div class="priority-title">Projetos em incubação</div>
+                    <p class="priority-desc">Studio, Caderno Azul, Ferramentas da Barbara. Não para produzir — para manter vivo.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════
+             INDICATORS
+             ═══════════════════════════════════════════════════════ -->
+        <section class="indicators-section fade-in">
+            <h2 class="section-title"><span class="icon">📊</span> Indicadores para Observar</h2>
+            <div class="section-divider"></div>
+
+            <div class="indicators-grid">
+                <div class="indicator-card">
+                    <div class="indicator-label">❤️ Saúde</div>
+                    <div class="indicator-question">Meu funcionamento ficou mais previsível?</div>
+                </div>
+
+                <div class="indicator-card">
+                    <div class="indicator-label">🏡 Casa</div>
+                    <div class="indicator-question">A casa ficou mais fácil de manter?</div>
+                </div>
+
+                <div class="indicator-card">
+                    <div class="indicator-label">🏪 Loja</div>
+                    <div class="indicator-question">A operação ficou mais leve?</div>
+                </div>
+
+                <div class="indicator-card">
+                    <div class="indicator-label">💰 Financeiro</div>
+                    <div class="indicator-question">O sistema continuou claro?</div>
+                </div>
+
+                <div class="indicator-card">
+                    <div class="indicator-label">🧠 NeuroOrganizer</div>
+                    <div class="indicator-question">A arquitetura permaneceu leve ou começou a crescer?</div>
+                </div>
+
+                <div class="indicator-card">
+                    <div class="indicator-label">🌿 Vida</div>
+                    <div class="indicator-question">O NeuroOrganizer facilitou minha vida esta semana?</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════
+             QUICK NOTES
+             ═══════════════════════════════════════════════════════ -->
+        <section class="quick-notes-section fade-in">
+            <h2 class="section-title"><span class="icon">✏️</span> Notas Rápidas</h2>
+            <div class="section-divider"></div>
+
+            <div class="quick-notes-area">
+                <textarea class="quick-notes-textarea" id="quick-notes" placeholder="Escreva aqui pensamentos, ideias ou observações rápidas..."></textarea>
+                <div class="quick-notes-footer">
+                    <span class="quick-notes-hint">Salvo localmente no seu navegador</span>
+                    <button class="btn-save" onclick="saveNotes()">Salvar</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════
+             FOOTER
+             ═══════════════════════════════════════════════════════ -->
+        <footer class="footer fade-in">
+            <p class="footer-phrase">"Regulação, foco e flexibilidade."</p>
+            <div class="footer-divider"></div>
+            <p>NeuroOrganizer — Central de Comando</p>
+        </footer>
+
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">✓ Notas salvas localmente</div>
+
+    <script>
+        // ═══════════════════════════════════════════════════════════
+        // DATE
+        // ═══════════════════════════════════════════════════════════
+        function updateDate() {
+            const now = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                timeZone: 'America/Sao_Paulo'
+            };
+            const formatted = now.toLocaleDateString('pt-BR', options);
+            document.getElementById('current-date').textContent = formatted;
+        }
+        updateDate();
+
+        // ═══════════════════════════════════════════════════════════
+        // LOCAL STORAGE NOTES
+        // ═══════════════════════════════════════════════════════════
+        function loadNotes() {
+            const saved = localStorage.getItem('neuroorganizer-notes');
+            if (saved) {
+                document.getElementById('quick-notes').value = saved;
+            }
+        }
+
+        function saveNotes() {
+            const notes = document.getElementById('quick-notes').value;
+            localStorage.setItem('neuroorganizer-notes', notes);
+            
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2500);
+        }
+
+        loadNotes();
+
+        // ═══════════════════════════════════════════════════════════
+        // AI CARD CLICK
+        // ═══════════════════════════════════════════════════════════
+        function openAI(id) {
+            // In a real Notion integration, this would navigate to the specific AI page
+            const names = {
+                1: 'IA de Saúde',
+                2: 'IA da Casa',
+                3: 'IA da Loja',
+                4: 'IA Financeira',
+                5: 'IA de Estudo',
+                6: 'IA de Projetos'
+            };
+            
+            const toast = document.getElementById('toast');
+            toast.textContent = `🧠 Acessando ${names[id]}...`;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2500);
+        }
+
+        // ═══════════════════════════════════════════════════════════
+        // SCROLL ANIMATIONS
+        // ═══════════════════════════════════════════════════════════
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // ═══════════════════════════════════════════════════════════
+        // KEYBOARD SHORTCUT
+        // ═══════════════════════════════════════════════════════════
+        document.addEventListener('keydown', (e) => {
+            // Ctrl+S to save notes
+            if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+                e.preventDefault();
+                saveNotes();
+            }
+        });
+    </script>
+
+</body>
+</html>
